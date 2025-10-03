@@ -61,7 +61,7 @@ Here’s the flow of the installation process:
 
 Navigate through the following pages in the sidebar:
 
-[Preparation](https://github.com/dhiee1598/dotfiles/wiki/Preparation)
+[Preparation](https://github.com/dhiee1598/nexus-wiki/wiki/Arch-Preparation)
 
 [Boot and Connect to Internet](https://github.com/dhiee1598/dotfiles/wiki/Boot-and-Internet)
 
