@@ -1,5 +1,5 @@
 ## Arch Linux Installation
-- [Overview](https://github.com/dhiee1598/nexus-wiki/wiki/Arch-Installation)
+- [Overview](https://github.com/dhiee1598/nexus-wiki/wiki/Arch%E2%80%90Installation)
   - [Preparation](Arch-Installation/Preparation)
   - [Boot and Internet](Arch-Installation/Boot-and-Internet)
   - [Format Disk](Arch-Installation/Format-Disk)
