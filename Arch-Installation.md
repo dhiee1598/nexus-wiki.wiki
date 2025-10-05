@@ -1,3 +1,5 @@
+[[Prepartion]]
+
 # 🐧 Arch Linux Installation Guide
 
 Welcome to the Arch Linux Installation Wiki 🚀
