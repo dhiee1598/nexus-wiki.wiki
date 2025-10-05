@@ -14,6 +14,9 @@ Whether you're a beginner setting up your first Linux distribution or an experie
 - [🖥 Arch Linux Installation Guide](Arch-Installation)  
   A step-by-step guide for setting up and installing Arch Linux.  
 
+- [🔧 Git Guide](Git-Guide)  
+  Basic Git commands and usage for everyday development.
+
 ---
 
 ## 🛠 Contributing
