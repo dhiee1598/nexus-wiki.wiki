@@ -18,7 +18,10 @@ Whether you're a beginner setting up your first Linux distribution or an experie
   Basic Git commands and usage for everyday development.  
 
 - [🐳 Docker Guide](Docker-Guide)  
-  Learn how to install, configure, and use Docker for containerized development.
+  Learn how to install, configure, and use Docker for containerized development.  
+
+- [🗄️ MariaDB Guide](MariaDB-Guide)  
+  Instructions for installing, configuring, and managing MariaDB databases.
 
 ---
 
