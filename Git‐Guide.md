@@ -14,6 +14,7 @@ This guide covers:
 - What Git is and why it’s useful
 - Installing Git on your system
 - Basic Git workflow: clone, commit, push, pull
+- Setting up SSH for GitHub or GitLab  
 - Working with branches
 - Undoing mistakes and reviewing history
 
@@ -44,66 +45,6 @@ Here’s the basic Git flow you'll learn:
 
 ---
 
-## 🔐 Setting Up SSH for GitHub or GitLab
-
-Before pushing or pulling code from your repositories, you need to set up **SSH authentication** so Git can securely connect to GitHub or GitLab without needing to type your password each time.
-
-### 1️⃣ Generate an SSH Key
-
-```bash
-ssh-keygen -t ed25519 -C "balderamadexteralan@gmail.com"
-# Generate a new SSH key with your email as a label
-```
-
-### 2️⃣ Verify Your SSH Keys
-
-```bash
-ls -al ~/.ssh
-# Lists the files in your .ssh directory, if they exist
-```
-
-### 3️⃣ Start the SSH Agent
-
-```bash
-eval "$(ssh-agent -s)"
-# Start the SSH agent in the background
-```
-
-### 4️⃣ Add Your Key to the SSH Agent
-
-```bash
-ssh-add ~/.ssh/id_ed25519
-# Add your newly created SSH key to the agent
-```
-
-### 5️⃣ Add SSH Key to GitHub/GitLab
-
-Copy your SSH public key:
-
-```bash
-cat ~/.ssh/id_ed25519.pub
-```
-
-Then go to:
-
-- **GitHub:** Settings → SSH and GPG keys → *New SSH key*  
-- **GitLab:** Settings → SSH Keys → *Add new key*
-
-Paste your key and save.
-
----
-
-## ⚙️ Configure Git Identity
-
-Once SSH is set up, configure your Git username and email. This will appear in your commits.
-
-```bash
-git config --global user.name "Dexter Alan Balderama"
-git config --global user.email balderamadexteralan@gmail.com
-```
-
----
-
 ## 📂 Sections of this Wiki
 
 Navigate through the following pages in the sidebar:
@@ -112,7 +53,8 @@ Navigate through the following pages in the sidebar:
 [Basic Git Commands](https://github.com/dhiee1598/nexus-wiki/wiki/Git-Basics)  
 [Working with Branches](https://github.com/dhiee1598/nexus-wiki/wiki/Git-Branches)  
 [Undo Changes](https://github.com/dhiee1598/nexus-wiki/wiki/Git-Undo)  
-[Git Tips](https://github.com/dhiee1598/nexus-wiki/wiki/Git-Tips)
+[Git Tips](https://github.com/dhiee1598/nexus-wiki/wiki/Git-Tips)  
+[Setting Up SSH and Config Identity](https://github.com/dhiee1598/nexus-wiki/wiki/Git-SSH-Setup)
 
 ---
 
