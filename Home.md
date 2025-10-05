@@ -23,5 +23,3 @@ If you'd like to contribute, feel free to edit or add new pages.
 This helps keep the wiki updated and useful for everyone.
 
 ---
-
-© 2025 Nexus-Wiki Documentation
