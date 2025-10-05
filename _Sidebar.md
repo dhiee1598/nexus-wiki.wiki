@@ -1,26 +1,17 @@
-# Nexus-Wiki Home
-
-Welcome to the **Nexus-Wiki**!  
-
-This wiki serves as a central knowledge base where you can easily access and manage different sets of documentation.  
-Its goal is to provide clear, organized, and accessible guides that cover various topics such as system installation, configuration, and administration.  
-
-Whether you're a beginner setting up your first Linux distribution or an experienced user looking for quick references, this wiki is structured to help you find what you need efficiently.  
+# [📂 Nexus-Wiki](Home)
 
 ---
 
-## 📚 Documentation List
+<details open>
+    <summary>Arch Linux Installation Guide</summary>
 
-- [🖥 Arch Linux Installation Guide](Arch-Installation)  
-  A step-by-step guide for setting up and installing Arch Linux.  
+- [Home](Arch-Installation)
+- [Step 1: Preparation](Arch-Installation/Preparation)
+- [Step 2: Boot & Internet](Arch-Installation/Boot-and-Internet)
+- [Step 3: Format Disk](Arch-Installation/Format-Disk)
+- [Step 4: Base System](Arch-Installation/Base-System)
+- [Step 5: Desktop (GNOME)](Arch-Installation/Desktop-Environment)
+
+</details>
 
 ---
-
-## 🛠 Contributing
-
-If you'd like to contribute, feel free to edit or add new pages.  
-This helps keep the wiki updated and useful for everyone.
-
----
-
-© 2025 Nexus-Wiki Documentation
