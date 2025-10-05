@@ -6,7 +6,7 @@
     <summary>Arch Linux Installation Guide</summary>
 
 - [Home](Arch-Installation)
-- [Step 1: Preparation](Arch-Installation/Preparation)
+- [Step 1: Preparation](Arch-Installation---Preparation)
 - [Step 2: Boot & Internet](Arch-Installation/Boot-and-Internet)
 - [Step 3: Format Disk](Arch-Installation/Format-Disk)
 - [Step 4: Base System](Arch-Installation/Base-System)
