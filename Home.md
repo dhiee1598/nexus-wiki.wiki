@@ -1,4 +1,3 @@
-Welcome to the nexus-wiki wiki!
 # Nexus-Wiki Home
 
 Welcome to the **Nexus-Wiki**!  
