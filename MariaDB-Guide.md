@@ -1,129 +1,24 @@
 # Linux Workspace + Homelab Server Setup Guide
 
-Complete step-by-step guide for setting up a combined workspace and homelab server.
+Storage and Docker configuration guide for a combined workspace and homelab server.
 
 ## System Specifications
 - **CPU:** AMD Ryzen 7 5700G (8 cores/16 threads)
 - **RAM:** 16GB
 - **Storage:**
-  - 2x 128GB SSD
-  - 2x 500GB HDD
+  - 2x 128GB SSD (one for OS, one for Docker)
+  - 2x 500GB HDD (combined for bulk storage)
+
+## Prerequisites
+- Linux distribution already installed on first SSD
+- Basic system packages installed and updated
+- User account with sudo privileges
 
 ---
 
-## Part 1: Install Ubuntu Server 24.04 LTS
+## Part 1: Configure Storage
 
-### Why Ubuntu Server 24.04?
-- 5 years of Long Term Support (LTS)
-- Large community support
-- Excellent Docker compatibility
-- Native AMD Ryzen support
-
-### Installation Steps
-
-1. **Download Ubuntu Server 24.04 LTS**
-   - URL: https://ubuntu.com/download/server
-   - Create bootable USB with Rufus (Windows) or Balena Etcher (macOS/Linux)
-
-2. **Boot from USB**
-   - Insert USB and boot from it
-   - Select "Install Ubuntu Server"
-
-3. **Installation Options**
-   - Language: Choose your language
-   - Keyboard: Select your keyboard layout
-   - Network: Use DHCP (automatic)
-
-4. **Storage Configuration**
-   - **Select first 128GB SSD as installation target**
-   - Choose "Use entire disk"
-   - Let installer create default partitions
-   - **DO NOT configure other drives yet** (we'll do this after install)
-
-5. **Profile Setup**
-   - Enter your name
-   - Server name: `homelab` (or whatever you prefer)
-   - Username: Your choice
-   - Password: Strong password
-
-6. **Additional Options**
-   - ✅ Enable "Install OpenSSH server" (for remote access)
-   - Skip featured snaps for now
-
-7. **Complete Installation**
-   - Wait for installation to finish
-   - Reboot when prompted
-   - Remove USB drive
-
----
-
-## Part 2: Install Desktop Environment
-
-After first login:
-
-```bash
-# Update system packages
-sudo apt update && sudo apt upgrade -y
-
-# Install lightweight desktop environment (XFCE)
-sudo apt install xubuntu-desktop -y
-
-# This will take 10-15 minutes
-# Reboot after installation
-sudo reboot
-```
-
-After reboot, you'll have a GUI desktop environment.
-
-### 2.1 Modernize XFCE Appearance (Optional but Recommended)
-
-Make XFCE look modern and polished:
-
-```bash
-# Install modern theme and icons
-sudo apt install arc-theme papirus-icon-theme -y
-
-# Install better fonts
-sudo apt install fonts-noto fonts-noto-color-emoji -y
-
-# Optional: Install Plank dock (macOS-like dock)
-sudo apt install plank -y
-```
-
-**Configure Appearance:**
-
-1. **Open Appearance Settings**
-   - Go to: Settings → Appearance
-   - Style: Select "Arc-Dark" (or "Arc" for light theme)
-   - Icons: Select "Papirus-Dark" (or "Papirus" for light theme)
-   - Fonts: Change to "Noto Sans" size 10 or 11
-
-2. **Configure Window Manager**
-   - Go to: Settings → Window Manager
-   - Style: Select "Arc-Dark"
-   - Go to: Settings → Window Manager Tweaks → Compositor
-   - ✅ Enable "Enable display compositing" (for smooth animations)
-
-3. **Customize Panel (Optional)**
-   - Right-click on top panel → Panel → Panel Preferences
-   - Appearance tab: Select "Dark mode"
-   - Items tab: Adjust row size to 32-38 pixels for sleeker look
-   - Remove unused panel items for cleaner appearance
-
-4. **Auto-start Plank Dock (if installed)**
-   - Go to: Settings → Session and Startup → Application Autostart
-   - Click "Add"
-   - Name: Plank
-   - Command: `plank`
-   - Click OK
-
-**Result:** Modern, clean desktop that's still lightweight and fast.
-
----
-
-## Part 3: Configure Storage
-
-### 3.1 Identify Your Drives
+### 1.1 Identify Your Drives
 
 ```bash
 # List all drives
@@ -140,11 +35,11 @@ lsblk
 
 **Note your actual device names - they may differ!**
 
-### 3.2 Setup LVM for HDDs (1TB Combined Storage)
+### 1.2 Setup LVM for HDDs (1TB Combined Storage)
 
 ```bash
 # Install LVM tools
-sudo apt install lvm2 -y
+sudo pacman -S lvm2
 
 # Create physical volumes (REPLACE sda/sdb with your actual HDD names)
 sudo pvcreate /dev/sda /dev/sdb
@@ -174,7 +69,7 @@ sudo chown -R $USER:$USER /mnt/storage
 df -h | grep storage
 ```
 
-### 3.3 Setup Second SSD for Docker
+### 1.3 Setup Second SSD for Docker
 
 ```bash
 # Identify your second SSD (the one NOT used for OS)
@@ -206,13 +101,13 @@ df -h | grep docker
 
 ---
 
-## Part 4: Install and Configure Docker
+## Part 2: Install and Configure Docker
 
-### 4.1 Install Docker
+### 2.1 Install Docker
 
 ```bash
 # Install Docker and Docker Compose
-sudo apt install docker.io docker-compose -y
+sudo pacman -S docker docker-compose
 
 # Add your user to docker group (so you don't need sudo)
 sudo usermod -aG docker $USER
@@ -222,7 +117,7 @@ sudo systemctl enable docker
 sudo systemctl start docker
 ```
 
-### 4.2 Move Docker to Second SSD
+### 2.2 Move Docker to Second SSD
 
 ```bash
 # Stop Docker service
@@ -265,9 +160,9 @@ exit
 
 ---
 
-## Part 5: Create Organized Directory Structure
+## Part 3: Create Organized Directory Structure
 
-### 5.1 Docker Directory Structure
+### 3.1 Docker Directory Structure
 
 ```bash
 # Create organized Docker directories
@@ -285,7 +180,7 @@ sudo chown -R $USER:$USER /mnt/docker
 - `/mnt/docker/appdata/` - Application data and configs
 - `/mnt/docker/logs/` - Application logs
 
-### 5.2 Storage Directory Structure
+### 3.2 Storage Directory Structure
 
 ```bash
 # Create organized storage directories
@@ -299,7 +194,7 @@ mkdir -p /mnt/storage/shared
 sudo chown -R $USER:$USER /mnt/storage
 ```
 
-### 5.3 Workspace Directory (on OS SSD)
+### 3.3 Workspace Directory (on OS SSD)
 
 ```bash
 # Create workspace directory in home folder
@@ -308,7 +203,7 @@ mkdir -p ~/workspace/{projects,scripts,temp}
 
 ---
 
-## Part 6: Directory Structure Summary
+## Part 4: Directory Structure Summary
 
 ```
 /home/your-user/
@@ -342,9 +237,9 @@ mkdir -p ~/workspace/{projects,scripts,temp}
 
 ---
 
-## Part 7: Install Portainer (Docker Management UI)
+## Part 5: Install Portainer (Docker Management UI)
 
-### 7.1 Create Portainer Compose File
+### 5.1 Create Portainer Compose File
 
 ```bash
 # Create compose file
@@ -376,7 +271,7 @@ networks:
 
 **Save and exit:** `Ctrl+O`, `Enter`, `Ctrl+X`
 
-### 7.2 Deploy Portainer
+### 5.2 Deploy Portainer
 
 ```bash
 # Navigate to compose directory
@@ -389,7 +284,7 @@ docker-compose -f portainer-compose.yml up -d
 docker ps
 ```
 
-### 7.3 Access Portainer
+### 5.3 Access Portainer
 
 1. Open browser and go to: `http://localhost:9000`
 2. Create admin account on first visit
@@ -397,9 +292,9 @@ docker ps
 
 ---
 
-## Part 8: Example Docker Compose Template
+## Part 6: Example Docker Compose Template
 
-### 8.1 General Template Structure
+### 6.1 General Template Structure
 
 Create this template for future services:
 
@@ -432,7 +327,7 @@ networks:
     driver: bridge
 ```
 
-### 8.2 Get Your PUID and PGID
+### 6.2 Get Your PUID and PGID
 
 ```bash
 # Find your user ID and group ID
@@ -445,7 +340,7 @@ id $USER
 
 ---
 
-## Part 9: System Monitoring Commands
+## Part 7: System Monitoring Commands
 
 ### Useful Commands
 
@@ -471,20 +366,20 @@ docker ps -a
 docker logs container-name
 
 # View system resources
-htop  # (install with: sudo apt install htop)
+htop  # (install with: sudo pacman -S htop)
 ```
 
 ---
 
-## Part 10: Backup Strategy
+## Part 8: Backup Strategy
 
-### 10.1 Important Directories to Backup
+### 8.1 Important Directories to Backup
 
 - `/mnt/docker/compose/` - Your compose files
 - `/mnt/docker/appdata/` - Application configurations
 - `~/workspace/` - Your work files
 
-### 10.2 Simple Backup Script
+### 8.2 Simple Backup Script
 
 ```bash
 # Create backup script
@@ -521,7 +416,7 @@ chmod +x ~/backup.sh
 
 ---
 
-## Part 11: Common Docker Commands
+## Part 9: Common Docker Commands
 
 ```bash
 # Start containers from compose file
@@ -547,7 +442,7 @@ docker-compose up -d
 
 ---
 
-## Part 12: Recommended Homelab Services
+## Part 10: Recommended Homelab Services
 
 Popular services you can deploy with Docker Compose:
 
@@ -574,7 +469,7 @@ Popular services you can deploy with Docker Compose:
 
 ---
 
-## Part 13: Troubleshooting
+## Part 11: Troubleshooting
 
 ### Docker Issues
 
@@ -616,19 +511,30 @@ dmesg | tail
 
 ---
 
-## Part 14: Security Recommendations
+## Part 12: Security Recommendations
 
 1. **Keep system updated:**
    ```bash
-   sudo apt update && sudo apt upgrade -y
+   sudo pacman -Syu
    ```
 
 2. **Configure firewall:**
    ```bash
+   # Install and enable firewalld
+   sudo pacman -S firewalld
+   sudo systemctl enable firewalld
+   sudo systemctl start firewalld
+   
+   # Allow SSH and Portainer
+   sudo firewall-cmd --permanent --add-service=ssh
+   sudo firewall-cmd --permanent --add-port=9000/tcp
+   sudo firewall-cmd --reload
+   
+   # Or use UFW if you prefer
+   sudo pacman -S ufw
    sudo ufw enable
    sudo ufw allow ssh
-   sudo ufw allow 9000  # Portainer
-   # Add other ports as needed
+   sudo ufw allow 9000
    ```
 
 3. **Use strong passwords** for all services
@@ -671,11 +577,12 @@ dmesg | tail
 
 ## Support Resources
 
-- Ubuntu Server Docs: https://ubuntu.com/server/docs
 - Docker Documentation: https://docs.docker.com
 - Docker Compose Reference: https://docs.docker.com/compose
+- LVM Documentation: https://www.sourceware.org/lvm2/
 - r/selfhosted (Reddit): Community for homelab enthusiasts
 - r/homelab (Reddit): Hardware and setup discussions
+- r/archlinux (Reddit): Arch Linux community support
 
 ---
 
